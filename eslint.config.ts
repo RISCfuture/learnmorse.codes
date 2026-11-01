@@ -4,7 +4,17 @@ import pluginVue from 'eslint-plugin-vue'
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'node_modules', '.yarn', '.pnp.*', 'tests/e2e', 'cypress'],
+    ignores: [
+      'docs/**',
+      'test-results/**',
+      'playwright-report/**',
+      'dist',
+      'node_modules',
+      '.yarn',
+      '.pnp.*',
+      'tests/e2e',
+      'cypress',
+    ],
   },
 
   eslint.configs.recommended,

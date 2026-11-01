@@ -10,7 +10,8 @@
     "@vue/test-utils",
     "postcss",
     "setimmediate",
-    "start-server-and-test"
+    "start-server-and-test",
+    "@typescript/native"
   ],
   "vitest": {
     "entry": ["src/**/__tests__/*.spec.ts", "tests/unit/**/*.spec.ts", "tests/unit/setup.ts"]

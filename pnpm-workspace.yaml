@@ -3,6 +3,8 @@ allowBuilds:
   esbuild: false
   sharp: false
   workerd: true
+minimumReleaseAgeExclude:
+  - knip@6.44.1
 onlyBuiltDependencies:
   - '@parcel/watcher'
   - workerd
