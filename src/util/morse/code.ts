@@ -34,25 +34,21 @@ function isSpace(segment: string) {
  */
 
 export function messageToSequence(message: string): Segment[] {
-  return message.split('').reduce<Segment[]>((sequence, segment, index) => {
+  return message.split('').flatMap((segment, index) => {
+    const followedBySegment = index < message.length - 1 && !isSpace(message[index + 1])
     switch (segment) {
       case '.':
-        if (index < message.length - 1 && !isSpace(message[index + 1])) {
-          return [...sequence, Segment.DIT, Segment.INTRA_SEGMENT]
-        }
-        return [...sequence, Segment.DIT]
+        return followedBySegment ? [Segment.DIT, Segment.INTRA_SEGMENT] : [Segment.DIT]
       case '-':
-        if (index < message.length - 1 && !isSpace(message[index + 1])) {
-          return [...sequence, Segment.DAH, Segment.INTRA_SEGMENT]
-        }
-        return [...sequence, Segment.DAH]
+        return followedBySegment ? [Segment.DAH, Segment.INTRA_SEGMENT] : [Segment.DAH]
       case ' ':
-        return [...sequence, Segment.SHORT_SPACE]
+        return [Segment.SHORT_SPACE]
       case '\t':
-        return [...sequence, Segment.LONG_SPACE]
+        return [Segment.LONG_SPACE]
+      default:
+        return []
     }
-    return sequence
-  }, [])
+  })
 }
 
 /**
